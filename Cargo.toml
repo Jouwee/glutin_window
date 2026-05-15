@@ -20,6 +20,6 @@ glutin = "0.30.6"
 winit = "0.28.1"
 glutin-winit = "0.3.0"
 raw-window-handle = "0.5.0"
-pistoncore-input = "1.0.0"
-pistoncore-window = "1.0.0"
+pistoncore-input = { path = "../piston/src/input" }
+pistoncore-window = { path = "../piston/src/window" }
 shader_version = "0.7.0"

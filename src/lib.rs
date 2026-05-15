@@ -44,6 +44,7 @@ use glutin::context::PossiblyCurrentContextGlSurfaceAccessor;
 use glutin::context::PossiblyCurrentGlContext;
 use glutin::display::GlDisplay;
 use glutin::prelude::GlSurface;
+use winit::window::Icon;
 use std::time::Duration;
 use std::thread;
 
@@ -84,10 +85,12 @@ pub struct GlutinWindow {
 fn window_builder_from_settings(settings: &WindowSettings) -> winit::window::WindowBuilder {
     let Size { width, height } = settings.get_size();
     let size = winit::dpi::LogicalSize { width, height };
+    let icon = settings.get_icon().and_then(|i| Icon::from_rgba(i.pixels, i.w, i.h).ok());
     let mut builder = winit::window::WindowBuilder::new()
         .with_inner_size(size)
         .with_decorations(settings.get_decorated())
         .with_title(settings.get_title())
+        .with_window_icon(icon)
         .with_resizable(settings.get_resizable())
         .with_transparent(settings.get_transparent());
     if settings.get_fullscreen() {
