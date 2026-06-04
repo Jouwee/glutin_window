@@ -44,6 +44,7 @@ use glutin::context::PossiblyCurrentContextGlSurfaceAccessor;
 use glutin::context::PossiblyCurrentGlContext;
 use glutin::display::GlDisplay;
 use glutin::prelude::GlSurface;
+use winit::window::Fullscreen;
 use winit::window::Icon;
 use std::time::Duration;
 use std::thread;
@@ -573,6 +574,16 @@ impl GlutinWindow {
             }
         }
     }
+
+    /// Sets the window as fullscreen
+    pub fn set_fullscreen(&mut self, fullscreen: bool) {
+        self.window.set_fullscreen(if fullscreen {
+            Some(Fullscreen::Borderless(None))
+        } else {
+            None
+        });
+    }
+
 }
 
 impl Window for GlutinWindow {
