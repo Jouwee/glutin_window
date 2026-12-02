@@ -45,7 +45,6 @@ use glutin::context::PossiblyCurrentContextGlSurfaceAccessor;
 use glutin::context::PossiblyCurrentGlContext;
 use glutin::display::GlDisplay;
 use glutin::prelude::GlSurface;
-use winit::platform::x11::EventLoopBuilderExtX11;
 use winit::window::Fullscreen;
 use winit::window::Icon;
 use std::time::Duration;
@@ -143,7 +142,10 @@ impl GlutinWindow {
     }
 
     /// Creates a new game window for Glutin.
+    #[cfg(debug_assertions)]
     pub fn for_tests(settings: &WindowSettings) -> Result<Self, Box<dyn Error>> {
+        use winit::platform::wayland::EventLoopBuilderExtWayland;
+
         let event_loop = EventLoopBuilder::with_user_event().with_any_thread(true).build();
         let window_builder = window_builder_from_settings(&settings, &event_loop);
         Self::from_raw(settings, event_loop, window_builder)
